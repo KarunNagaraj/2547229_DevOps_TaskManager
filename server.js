@@ -40,7 +40,7 @@ app.get("/", async (req, res) => {
         <!DOCTYPE html>
         <html>
         <head>
-            <title>Task Manager</title>
+            <title><h1>My Productivity Dashboard</h1></title>
             <style>
                 body {
                     font-family: Arial;
@@ -105,7 +105,7 @@ app.get("/", async (req, res) => {
                 </ul>
 
                 <footer>
-                    Version 1.0 |
+                    Version 2.0 |
                     Karun Nagaraj | 2547229
                 </footer>
             </div>
