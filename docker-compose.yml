@@ -1,0 +1,50 @@
+services:
+  app:
+    image: karunnagaraj/task-manager:1.0
+    container_name: task-manager-app
+
+    ports:
+      - "4000:3000"
+
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/taskmanager
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    networks:
+      - task-network
+
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:8.0
+    container_name: task-manager-db
+
+    volumes:
+      - mongo-data:/data/db
+
+    networks:
+      - task-network
+
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "db.adminCommand('ping')"
+
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+
+networks:
+  task-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
